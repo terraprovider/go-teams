@@ -65,6 +65,8 @@ func discoveryHandler(rec *recorder, policyBody string) http.HandlerFunc {
 			io.WriteString(w, policyBody)
 		case r.Method == http.MethodPut && r.URL.Path == "/Skype.Policy/configurations/TeamsMeetingPolicy/configuration/Global":
 			io.WriteString(w, `[{"Identity":"Global","AllowMeetNow":false}]`)
+		case r.Method == http.MethodPut && r.URL.Path == "/Skype.Policy/configurations/TeamsTranslationRule/configuration/Rule 1":
+			io.WriteString(w, `[{"Identity":"Rule 1"}]`)
 		case r.Method == http.MethodDelete && r.URL.Path == "/Skype.Policy/configurations/TeamsMeetingPolicy/configuration/Global":
 			w.WriteHeader(http.StatusOK)
 		default:
@@ -165,6 +167,34 @@ func TestPolicySetBodyExcludesIdentity(t *testing.T) {
 		t.Errorf("PUT body must not contain Identity (it is in the path): %s", body)
 	}
 	if payload["AllowMeetNow"] != false {
+		t.Errorf("PUT body missing the set property: %s", body)
+	}
+}
+
+func TestPolicySetBodyKeepsIdentityWhenFlagged(t *testing.T) {
+	rec := newRecorder()
+	c, srv := testClient(t, discoveryHandler(rec, meetingPolicyJSON))
+	defer srv.Close()
+
+	_, err := c.Invoke(context.Background(),
+		Op{CmdletName: "Set-CsTeamsTranslationRule", Transport: ConfigAPI, Kind: PolicySet, PolicyName: "TeamsTranslationRule", IdentityInBody: true},
+		map[string]any{"Identity": "Rule 1", "Pattern": `^\+49(\d+)$`})
+	if err != nil {
+		t.Fatalf("Invoke: %v", err)
+	}
+	// The identity stays in the path too (the recorder keys on the decoded path).
+	h, body := rec.get("PUT /Skype.Policy/configurations/TeamsTranslationRule/configuration/Rule 1")
+	if h == nil {
+		t.Fatal("PUT to the instance path was not made")
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(body, &payload); err != nil {
+		t.Fatalf("body not JSON: %v (%s)", err, body)
+	}
+	if payload["Identity"] != "Rule 1" {
+		t.Errorf("PUT body must contain Identity for an IdentityInBody op: %s", body)
+	}
+	if payload["Pattern"] != `^\+49(\d+)$` {
 		t.Errorf("PUT body missing the set property: %s", body)
 	}
 }

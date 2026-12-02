@@ -1,0 +1,52 @@
+# {PolicyName} config types whose Set cmdlet sends the identity in the PUT body
+# as well as in the path. Derived from the MicrosoftTeams module's
+# custom/CmdletConfig.json: every Set-* whose ModernCmdlet is
+# Set-CsConfigurationModern, by its DefaultAutoRestParameters.ConfigType. That
+# wrapper calls Set-CsConfiguration -ConfigName $PropertyBag['Identity']
+# -Body $PropertyBag, so Identity stays in the body (key "Identity"). The service
+# rejects such a Set without it ("'identity' is a required property", 40006).
+# Policy Administration (MPA) Sets are not listed and keep Identity out of the body.
+# Source: MicrosoftTeams 8.1.0.
+ApplicationAccessPolicy
+ApplicationMeetingConfiguration
+CallingLineIdentity
+InboundBlockedNumberPattern
+InboundExemptNumberPattern
+OnlineAudioConferencingRoutingPolicy
+OnlineDialInConferencingTenantSettings
+OnlinePSTNGateway
+OnlinePstnUsages
+OnlineVoiceRoute
+OnlineVoiceRoutingPolicy
+TeamsAudioConferencingPolicy
+TeamsCallParkPolicy
+TeamsCortanaPolicy
+TeamsEmergencyCallRoutingPolicy
+TeamsEnhancedEncryptionPolicy
+TeamsEventsPolicy
+TeamsGuestCallingConfiguration
+TeamsGuestMeetingConfiguration
+TeamsGuestMessagingConfiguration
+TeamsIPPhonePolicy
+TeamsMeetingBroadcastConfiguration
+TeamsMeetingBroadcastPolicy
+TeamsMigrationConfiguration
+TeamsMobilityPolicy
+TeamsNetworkRoamingPolicy
+TeamsRoomVideoTeleConferencingPolicy
+TeamsShiftsAppPolicy
+TeamsSurvivableBranchAppliance
+TeamsSurvivableBranchAppliancePolicy
+TeamsTargetingPolicy
+TeamsTranslationRule
+TeamsUnassignedNumberTreatment
+TeamsWorkLoadPolicy
+TenantBlockedCallingNumbers
+TenantDialPlan
+TenantFederationSettings
+TenantMigrationConfiguration
+TenantNetworkRegion
+TenantNetworkSite
+TenantNetworkSubnet
+TenantTrustedIPAddress
+VideoInteropServiceProvider

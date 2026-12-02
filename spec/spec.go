@@ -29,6 +29,9 @@ var validatedTxt string
 //go:embed catalog/autorest-cmdlets.json
 var autorestJSON []byte
 
+//go:embed catalog/set-identity-in-body.txt
+var setIdentityInBodyTxt string
+
 // Catalog is the parsed cmdlet catalog.
 type Catalog struct {
 	Source      string   `json:"source"`
@@ -183,9 +186,19 @@ func AutoRestRoutes() (map[string]AutoRestRoute, error) {
 // ValidatedPolicies is the set of {PolicyName} path segments confirmed to resolve
 // (HTTP 200) against a live tenant (generator/probe-live-schema.py). The generator
 // emits bindings only for nouns whose PolicyName is in this set.
-func ValidatedPolicies() map[string]bool {
+func ValidatedPolicies() map[string]bool { return lineSet(validatedTxt) }
+
+// SetIdentityInBody is the set of {PolicyName} config types whose Set sends the
+// identity in the PUT body as well as in the path, as the module's
+// Set-CsConfigurationModern wrapper does. The service rejects a Set of these
+// types without it. The generator marks their Set bindings with
+// teamsapi.Op.IdentityInBody.
+func SetIdentityInBody() map[string]bool { return lineSet(setIdentityInBodyTxt) }
+
+// lineSet parses a catalog list: one entry per line, '#' starts a comment line.
+func lineSet(txt string) map[string]bool {
 	out := map[string]bool{}
-	for _, l := range strings.Split(validatedTxt, "\n") {
+	for _, l := range strings.Split(txt, "\n") {
 		if l = strings.TrimSpace(l); l != "" && !strings.HasPrefix(l, "#") {
 			out[l] = true
 		}
