@@ -179,9 +179,17 @@ func emitCmdlet(b *bytes.Buffer, cm spec.Cmdlet, opLit string) {
 	fmt.Fprintf(b, "\treturn s.C.Invoke(ctx, %s, p.params())\n}\n\n", opLit)
 }
 
+// setIdentityInBody holds the config types whose Set keeps Identity in the PUT
+// body (spec.SetIdentityInBody).
+var setIdentityInBody = spec.SetIdentityInBody()
+
 func policyOp(cm spec.Cmdlet, policyName string) string {
-	return fmt.Sprintf("teamsapi.Op{CmdletName: %q, Transport: teamsapi.ConfigAPI, Kind: teamsapi.%s, PolicyName: %q}",
-		cm.Cmdlet, verbKind[cm.Verb], policyName)
+	extra := ""
+	if cm.Verb == "Set" && setIdentityInBody[policyName] {
+		extra = ", IdentityInBody: true"
+	}
+	return fmt.Sprintf("teamsapi.Op{CmdletName: %q, Transport: teamsapi.ConfigAPI, Kind: teamsapi.%s, PolicyName: %q%s}",
+		cm.Cmdlet, verbKind[cm.Verb], policyName, extra)
 }
 
 func autorestOp(cm spec.Cmdlet, r spec.AutoRestRoute) string {

@@ -98,7 +98,7 @@ func (p SetCsApplicationAccessPolicyParams) params() map[string]any {
 
 // SetCsApplicationAccessPolicy runs Set-CsApplicationAccessPolicy.
 func (s *Service) SetCsApplicationAccessPolicy(ctx context.Context, p SetCsApplicationAccessPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsApplicationAccessPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "ApplicationAccessPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsApplicationAccessPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "ApplicationAccessPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsApplicationAccessPolicyParams are the bound parameters for Remove-CsApplicationAccessPolicy.
@@ -172,7 +172,7 @@ func (p SetCsApplicationMeetingConfigurationParams) params() map[string]any {
 
 // SetCsApplicationMeetingConfiguration runs Set-CsApplicationMeetingConfiguration.
 func (s *Service) SetCsApplicationMeetingConfiguration(ctx context.Context, p SetCsApplicationMeetingConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsApplicationMeetingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "ApplicationMeetingConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsApplicationMeetingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "ApplicationMeetingConfiguration", IdentityInBody: true}, p.params())
 }
 
 // NewCsCallingLineIdentityParams are the bound parameters for New-CsCallingLineIdentity.
@@ -298,7 +298,7 @@ func (p SetCsCallingLineIdentityParams) params() map[string]any {
 
 // SetCsCallingLineIdentity runs Set-CsCallingLineIdentity.
 func (s *Service) SetCsCallingLineIdentity(ctx context.Context, p SetCsCallingLineIdentityParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsCallingLineIdentity", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "CallingLineIdentity"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsCallingLineIdentity", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "CallingLineIdentity", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsCallingLineIdentityParams are the bound parameters for Remove-CsCallingLineIdentity.
@@ -626,7 +626,7 @@ func (p SetCsInboundBlockedNumberPatternParams) params() map[string]any {
 
 // SetCsInboundBlockedNumberPattern runs Set-CsInboundBlockedNumberPattern.
 func (s *Service) SetCsInboundBlockedNumberPattern(ctx context.Context, p SetCsInboundBlockedNumberPatternParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsInboundBlockedNumberPattern", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "InboundBlockedNumberPattern"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsInboundBlockedNumberPattern", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "InboundBlockedNumberPattern", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsInboundBlockedNumberPatternParams are the bound parameters for Remove-CsInboundBlockedNumberPattern.
@@ -746,7 +746,7 @@ func (p SetCsInboundExemptNumberPatternParams) params() map[string]any {
 
 // SetCsInboundExemptNumberPattern runs Set-CsInboundExemptNumberPattern.
 func (s *Service) SetCsInboundExemptNumberPattern(ctx context.Context, p SetCsInboundExemptNumberPatternParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsInboundExemptNumberPattern", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "InboundExemptNumberPattern"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsInboundExemptNumberPattern", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "InboundExemptNumberPattern", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsInboundExemptNumberPatternParams are the bound parameters for Remove-CsInboundExemptNumberPattern.
@@ -862,7 +862,7 @@ func (p SetCsOnlineAudioConferencingRoutingPolicyParams) params() map[string]any
 
 // SetCsOnlineAudioConferencingRoutingPolicy runs Set-CsOnlineAudioConferencingRoutingPolicy.
 func (s *Service) SetCsOnlineAudioConferencingRoutingPolicy(ctx context.Context, p SetCsOnlineAudioConferencingRoutingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineAudioConferencingRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineAudioConferencingRoutingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineAudioConferencingRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineAudioConferencingRoutingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsOnlineAudioConferencingRoutingPolicyParams are the bound parameters for Remove-CsOnlineAudioConferencingRoutingPolicy.
@@ -1012,7 +1012,7 @@ func (p SetCsOnlineDialInConferencingTenantSettingsParams) params() map[string]a
 
 // SetCsOnlineDialInConferencingTenantSettings runs Set-CsOnlineDialInConferencingTenantSettings.
 func (s *Service) SetCsOnlineDialInConferencingTenantSettings(ctx context.Context, p SetCsOnlineDialInConferencingTenantSettingsParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineDialInConferencingTenantSettings", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineDialInConferencingTenantSettings"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineDialInConferencingTenantSettings", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineDialInConferencingTenantSettings", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsOnlineDialInConferencingTenantSettingsParams are the bound parameters for Remove-CsOnlineDialInConferencingTenantSettings.
@@ -1362,7 +1362,7 @@ func (p SetCsOnlinePSTNGatewayParams) params() map[string]any {
 
 // SetCsOnlinePSTNGateway runs Set-CsOnlinePSTNGateway.
 func (s *Service) SetCsOnlinePSTNGateway(ctx context.Context, p SetCsOnlinePSTNGatewayParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlinePSTNGateway", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlinePSTNGateway"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlinePSTNGateway", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlinePSTNGateway", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsOnlinePSTNGatewayParams are the bound parameters for Remove-CsOnlinePSTNGateway.
@@ -1506,7 +1506,7 @@ func (p SetCsOnlineVoiceRouteParams) params() map[string]any {
 
 // SetCsOnlineVoiceRoute runs Set-CsOnlineVoiceRoute.
 func (s *Service) SetCsOnlineVoiceRoute(ctx context.Context, p SetCsOnlineVoiceRouteParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineVoiceRoute", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineVoiceRoute"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineVoiceRoute", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineVoiceRoute", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsOnlineVoiceRouteParams are the bound parameters for Remove-CsOnlineVoiceRoute.
@@ -1622,7 +1622,7 @@ func (p SetCsOnlineVoiceRoutingPolicyParams) params() map[string]any {
 
 // SetCsOnlineVoiceRoutingPolicy runs Set-CsOnlineVoiceRoutingPolicy.
 func (s *Service) SetCsOnlineVoiceRoutingPolicy(ctx context.Context, p SetCsOnlineVoiceRoutingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineVoiceRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineVoiceRoutingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsOnlineVoiceRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "OnlineVoiceRoutingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsOnlineVoiceRoutingPolicyParams are the bound parameters for Remove-CsOnlineVoiceRoutingPolicy.
@@ -2470,7 +2470,7 @@ func (p SetCsTeamsAudioConferencingPolicyParams) params() map[string]any {
 
 // SetCsTeamsAudioConferencingPolicy runs Set-CsTeamsAudioConferencingPolicy.
 func (s *Service) SetCsTeamsAudioConferencingPolicy(ctx context.Context, p SetCsTeamsAudioConferencingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsAudioConferencingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsAudioConferencingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsAudioConferencingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsAudioConferencingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsAudioConferencingPolicyParams are the bound parameters for Remove-CsTeamsAudioConferencingPolicy.
@@ -2818,7 +2818,7 @@ func (p SetCsTeamsCallParkPolicyParams) params() map[string]any {
 
 // SetCsTeamsCallParkPolicy runs Set-CsTeamsCallParkPolicy.
 func (s *Service) SetCsTeamsCallParkPolicy(ctx context.Context, p SetCsTeamsCallParkPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsCallParkPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsCallParkPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsCallParkPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsCallParkPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsCallParkPolicyParams are the bound parameters for Remove-CsTeamsCallParkPolicy.
@@ -3862,7 +3862,7 @@ func (p SetCsTeamsCortanaPolicyParams) params() map[string]any {
 
 // SetCsTeamsCortanaPolicy runs Set-CsTeamsCortanaPolicy.
 func (s *Service) SetCsTeamsCortanaPolicy(ctx context.Context, p SetCsTeamsCortanaPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsCortanaPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsCortanaPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsCortanaPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsCortanaPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsCortanaPolicyParams are the bound parameters for Remove-CsTeamsCortanaPolicy.
@@ -4098,7 +4098,7 @@ func (p SetCsTeamsEmergencyCallRoutingPolicyParams) params() map[string]any {
 
 // SetCsTeamsEmergencyCallRoutingPolicy runs Set-CsTeamsEmergencyCallRoutingPolicy.
 func (s *Service) SetCsTeamsEmergencyCallRoutingPolicy(ctx context.Context, p SetCsTeamsEmergencyCallRoutingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEmergencyCallRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEmergencyCallRoutingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEmergencyCallRoutingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEmergencyCallRoutingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsEmergencyCallRoutingPolicyParams are the bound parameters for Remove-CsTeamsEmergencyCallRoutingPolicy.
@@ -4358,7 +4358,7 @@ func (p SetCsTeamsEnhancedEncryptionPolicyParams) params() map[string]any {
 
 // SetCsTeamsEnhancedEncryptionPolicy runs Set-CsTeamsEnhancedEncryptionPolicy.
 func (s *Service) SetCsTeamsEnhancedEncryptionPolicy(ctx context.Context, p SetCsTeamsEnhancedEncryptionPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEnhancedEncryptionPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEnhancedEncryptionPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEnhancedEncryptionPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEnhancedEncryptionPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsEnhancedEncryptionPolicyParams are the bound parameters for Remove-CsTeamsEnhancedEncryptionPolicy.
@@ -4646,7 +4646,7 @@ func (p SetCsTeamsEventsPolicyParams) params() map[string]any {
 
 // SetCsTeamsEventsPolicy runs Set-CsTeamsEventsPolicy.
 func (s *Service) SetCsTeamsEventsPolicy(ctx context.Context, p SetCsTeamsEventsPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEventsPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEventsPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsEventsPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsEventsPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsEventsPolicyParams are the bound parameters for Remove-CsTeamsEventsPolicy.
@@ -5080,7 +5080,7 @@ func (p SetCsTeamsGuestCallingConfigurationParams) params() map[string]any {
 
 // SetCsTeamsGuestCallingConfiguration runs Set-CsTeamsGuestCallingConfiguration.
 func (s *Service) SetCsTeamsGuestCallingConfiguration(ctx context.Context, p SetCsTeamsGuestCallingConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestCallingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestCallingConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestCallingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestCallingConfiguration", IdentityInBody: true}, p.params())
 }
 
 // GetCsTeamsGuestMeetingConfigurationParams are the bound parameters for Get-CsTeamsGuestMeetingConfiguration.
@@ -5156,7 +5156,7 @@ func (p SetCsTeamsGuestMeetingConfigurationParams) params() map[string]any {
 
 // SetCsTeamsGuestMeetingConfiguration runs Set-CsTeamsGuestMeetingConfiguration.
 func (s *Service) SetCsTeamsGuestMeetingConfiguration(ctx context.Context, p SetCsTeamsGuestMeetingConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestMeetingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestMeetingConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestMeetingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestMeetingConfiguration", IdentityInBody: true}, p.params())
 }
 
 // GetCsTeamsGuestMessagingConfigurationParams are the bound parameters for Get-CsTeamsGuestMessagingConfiguration.
@@ -5240,7 +5240,7 @@ func (p SetCsTeamsGuestMessagingConfigurationParams) params() map[string]any {
 
 // SetCsTeamsGuestMessagingConfiguration runs Set-CsTeamsGuestMessagingConfiguration.
 func (s *Service) SetCsTeamsGuestMessagingConfiguration(ctx context.Context, p SetCsTeamsGuestMessagingConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestMessagingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestMessagingConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsGuestMessagingConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsGuestMessagingConfiguration", IdentityInBody: true}, p.params())
 }
 
 // NewCsTeamsIPPhonePolicyParams are the bound parameters for New-CsTeamsIPPhonePolicy.
@@ -5366,7 +5366,7 @@ func (p SetCsTeamsIPPhonePolicyParams) params() map[string]any {
 
 // SetCsTeamsIPPhonePolicy runs Set-CsTeamsIPPhonePolicy.
 func (s *Service) SetCsTeamsIPPhonePolicy(ctx context.Context, p SetCsTeamsIPPhonePolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsIPPhonePolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsIPPhonePolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsIPPhonePolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsIPPhonePolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsIPPhonePolicyParams are the bound parameters for Remove-CsTeamsIPPhonePolicy.
@@ -5742,7 +5742,7 @@ func (p SetCsTeamsMeetingBroadcastConfigurationParams) params() map[string]any {
 
 // SetCsTeamsMeetingBroadcastConfiguration runs Set-CsTeamsMeetingBroadcastConfiguration.
 func (s *Service) SetCsTeamsMeetingBroadcastConfiguration(ctx context.Context, p SetCsTeamsMeetingBroadcastConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMeetingBroadcastConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMeetingBroadcastConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMeetingBroadcastConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMeetingBroadcastConfiguration", IdentityInBody: true}, p.params())
 }
 
 // NewCsTeamsMeetingBroadcastPolicyParams are the bound parameters for New-CsTeamsMeetingBroadcastPolicy.
@@ -5852,7 +5852,7 @@ func (p SetCsTeamsMeetingBroadcastPolicyParams) params() map[string]any {
 
 // SetCsTeamsMeetingBroadcastPolicy runs Set-CsTeamsMeetingBroadcastPolicy.
 func (s *Service) SetCsTeamsMeetingBroadcastPolicy(ctx context.Context, p SetCsTeamsMeetingBroadcastPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMeetingBroadcastPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMeetingBroadcastPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMeetingBroadcastPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMeetingBroadcastPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsMeetingBroadcastPolicyParams are the bound parameters for Remove-CsTeamsMeetingBroadcastPolicy.
@@ -7692,7 +7692,7 @@ func (p SetCsTeamsMigrationConfigurationParams) params() map[string]any {
 
 // SetCsTeamsMigrationConfiguration runs Set-CsTeamsMigrationConfiguration.
 func (s *Service) SetCsTeamsMigrationConfiguration(ctx context.Context, p SetCsTeamsMigrationConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMigrationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMigrationConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMigrationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMigrationConfiguration", IdentityInBody: true}, p.params())
 }
 
 // NewCsTeamsMobilityPolicyParams are the bound parameters for New-CsTeamsMobilityPolicy.
@@ -7798,7 +7798,7 @@ func (p SetCsTeamsMobilityPolicyParams) params() map[string]any {
 
 // SetCsTeamsMobilityPolicy runs Set-CsTeamsMobilityPolicy.
 func (s *Service) SetCsTeamsMobilityPolicy(ctx context.Context, p SetCsTeamsMobilityPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMobilityPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMobilityPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsMobilityPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsMobilityPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsMobilityPolicyParams are the bound parameters for Remove-CsTeamsMobilityPolicy.
@@ -7962,7 +7962,7 @@ func (p SetCsTeamsNetworkRoamingPolicyParams) params() map[string]any {
 
 // SetCsTeamsNetworkRoamingPolicy runs Set-CsTeamsNetworkRoamingPolicy.
 func (s *Service) SetCsTeamsNetworkRoamingPolicy(ctx context.Context, p SetCsTeamsNetworkRoamingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsNetworkRoamingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsNetworkRoamingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsNetworkRoamingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsNetworkRoamingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsNetworkRoamingPolicyParams are the bound parameters for Remove-CsTeamsNetworkRoamingPolicy.
@@ -8458,7 +8458,7 @@ func (p SetCsTeamsRoomVideoTeleConferencingPolicyParams) params() map[string]any
 
 // SetCsTeamsRoomVideoTeleConferencingPolicy runs Set-CsTeamsRoomVideoTeleConferencingPolicy.
 func (s *Service) SetCsTeamsRoomVideoTeleConferencingPolicy(ctx context.Context, p SetCsTeamsRoomVideoTeleConferencingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsRoomVideoTeleConferencingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsRoomVideoTeleConferencingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsRoomVideoTeleConferencingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsRoomVideoTeleConferencingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsRoomVideoTeleConferencingPolicyParams are the bound parameters for Remove-CsTeamsRoomVideoTeleConferencingPolicy.
@@ -8644,7 +8644,7 @@ func (p SetCsTeamsShiftsAppPolicyParams) params() map[string]any {
 
 // SetCsTeamsShiftsAppPolicy runs Set-CsTeamsShiftsAppPolicy.
 func (s *Service) SetCsTeamsShiftsAppPolicy(ctx context.Context, p SetCsTeamsShiftsAppPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsShiftsAppPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsShiftsAppPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsShiftsAppPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsShiftsAppPolicy", IdentityInBody: true}, p.params())
 }
 
 // NewCsTeamsShiftsPolicyParams are the bound parameters for New-CsTeamsShiftsPolicy.
@@ -8918,7 +8918,7 @@ func (p SetCsTeamsSurvivableBranchApplianceParams) params() map[string]any {
 
 // SetCsTeamsSurvivableBranchAppliance runs Set-CsTeamsSurvivableBranchAppliance.
 func (s *Service) SetCsTeamsSurvivableBranchAppliance(ctx context.Context, p SetCsTeamsSurvivableBranchApplianceParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsSurvivableBranchAppliance", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsSurvivableBranchAppliance"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsSurvivableBranchAppliance", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsSurvivableBranchAppliance", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsSurvivableBranchApplianceParams are the bound parameters for Remove-CsTeamsSurvivableBranchAppliance.
@@ -9018,7 +9018,7 @@ func (p SetCsTeamsSurvivableBranchAppliancePolicyParams) params() map[string]any
 
 // SetCsTeamsSurvivableBranchAppliancePolicy runs Set-CsTeamsSurvivableBranchAppliancePolicy.
 func (s *Service) SetCsTeamsSurvivableBranchAppliancePolicy(ctx context.Context, p SetCsTeamsSurvivableBranchAppliancePolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsSurvivableBranchAppliancePolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsSurvivableBranchAppliancePolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsSurvivableBranchAppliancePolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsSurvivableBranchAppliancePolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsSurvivableBranchAppliancePolicyParams are the bound parameters for Remove-CsTeamsSurvivableBranchAppliancePolicy.
@@ -9112,7 +9112,7 @@ func (p SetCsTeamsTargetingPolicyParams) params() map[string]any {
 
 // SetCsTeamsTargetingPolicy runs Set-CsTeamsTargetingPolicy.
 func (s *Service) SetCsTeamsTargetingPolicy(ctx context.Context, p SetCsTeamsTargetingPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsTargetingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsTargetingPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsTargetingPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsTargetingPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsTargetingPolicyParams are the bound parameters for Remove-CsTeamsTargetingPolicy.
@@ -9336,7 +9336,7 @@ func (p SetCsTeamsTranslationRuleParams) params() map[string]any {
 
 // SetCsTeamsTranslationRule runs Set-CsTeamsTranslationRule.
 func (s *Service) SetCsTeamsTranslationRule(ctx context.Context, p SetCsTeamsTranslationRuleParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsTranslationRule", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsTranslationRule"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsTranslationRule", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsTranslationRule", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsTranslationRuleParams are the bound parameters for Remove-CsTeamsTranslationRule.
@@ -9472,7 +9472,7 @@ func (p SetCsTeamsUnassignedNumberTreatmentParams) params() map[string]any {
 
 // SetCsTeamsUnassignedNumberTreatment runs Set-CsTeamsUnassignedNumberTreatment.
 func (s *Service) SetCsTeamsUnassignedNumberTreatment(ctx context.Context, p SetCsTeamsUnassignedNumberTreatmentParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsUnassignedNumberTreatment", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsUnassignedNumberTreatment"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsUnassignedNumberTreatment", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsUnassignedNumberTreatment", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsUnassignedNumberTreatmentParams are the bound parameters for Remove-CsTeamsUnassignedNumberTreatment.
@@ -10464,7 +10464,7 @@ func (p SetCsTeamsWorkLoadPolicyParams) params() map[string]any {
 
 // SetCsTeamsWorkLoadPolicy runs Set-CsTeamsWorkLoadPolicy.
 func (s *Service) SetCsTeamsWorkLoadPolicy(ctx context.Context, p SetCsTeamsWorkLoadPolicyParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsWorkLoadPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsWorkLoadPolicy"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTeamsWorkLoadPolicy", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TeamsWorkLoadPolicy", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTeamsWorkLoadPolicyParams are the bound parameters for Remove-CsTeamsWorkLoadPolicy.
@@ -10654,7 +10654,7 @@ func (p SetCsTenantBlockedCallingNumbersParams) params() map[string]any {
 
 // SetCsTenantBlockedCallingNumbers runs Set-CsTenantBlockedCallingNumbers.
 func (s *Service) SetCsTenantBlockedCallingNumbers(ctx context.Context, p SetCsTenantBlockedCallingNumbersParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantBlockedCallingNumbers", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantBlockedCallingNumbers"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantBlockedCallingNumbers", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantBlockedCallingNumbers", IdentityInBody: true}, p.params())
 }
 
 // NewCsTenantDialPlanParams are the bound parameters for New-CsTenantDialPlan.
@@ -10748,7 +10748,7 @@ func (p SetCsTenantDialPlanParams) params() map[string]any {
 
 // SetCsTenantDialPlan runs Set-CsTenantDialPlan.
 func (s *Service) SetCsTenantDialPlan(ctx context.Context, p SetCsTenantDialPlanParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantDialPlan", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantDialPlan"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantDialPlan", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantDialPlan", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTenantDialPlanParams are the bound parameters for Remove-CsTenantDialPlan.
@@ -10878,7 +10878,7 @@ func (p SetCsTenantFederationConfigurationParams) params() map[string]any {
 
 // SetCsTenantFederationConfiguration runs Set-CsTenantFederationConfiguration.
 func (s *Service) SetCsTenantFederationConfiguration(ctx context.Context, p SetCsTenantFederationConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantFederationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantFederationSettings"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantFederationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantFederationSettings", IdentityInBody: true}, p.params())
 }
 
 // GetCsTenantLicensingConfigurationParams are the bound parameters for Get-CsTenantLicensingConfiguration.
@@ -10956,7 +10956,7 @@ func (p SetCsTenantMigrationConfigurationParams) params() map[string]any {
 
 // SetCsTenantMigrationConfiguration runs Set-CsTenantMigrationConfiguration.
 func (s *Service) SetCsTenantMigrationConfiguration(ctx context.Context, p SetCsTenantMigrationConfigurationParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantMigrationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantMigrationConfiguration"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantMigrationConfiguration", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantMigrationConfiguration", IdentityInBody: true}, p.params())
 }
 
 // GetCsTenantNetworkConfigurationParams are the bound parameters for Get-CsTenantNetworkConfiguration.
@@ -11080,7 +11080,7 @@ func (p SetCsTenantNetworkRegionParams) params() map[string]any {
 
 // SetCsTenantNetworkRegion runs Set-CsTenantNetworkRegion.
 func (s *Service) SetCsTenantNetworkRegion(ctx context.Context, p SetCsTenantNetworkRegionParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantNetworkRegion", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantNetworkRegion"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantNetworkRegion", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantNetworkRegion", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTenantNetworkRegionParams are the bound parameters for Remove-CsTenantNetworkRegion.
@@ -11200,7 +11200,7 @@ func (p SetCsTenantNetworkSubnetParams) params() map[string]any {
 
 // SetCsTenantNetworkSubnet runs Set-CsTenantNetworkSubnet.
 func (s *Service) SetCsTenantNetworkSubnet(ctx context.Context, p SetCsTenantNetworkSubnetParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantNetworkSubnet", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantNetworkSubnet"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantNetworkSubnet", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantNetworkSubnet", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTenantNetworkSubnetParams are the bound parameters for Remove-CsTenantNetworkSubnet.
@@ -11312,7 +11312,7 @@ func (p SetCsTenantTrustedIPAddressParams) params() map[string]any {
 
 // SetCsTenantTrustedIPAddress runs Set-CsTenantTrustedIPAddress.
 func (s *Service) SetCsTenantTrustedIPAddress(ctx context.Context, p SetCsTenantTrustedIPAddressParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantTrustedIPAddress", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantTrustedIPAddress"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsTenantTrustedIPAddress", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "TenantTrustedIPAddress", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsTenantTrustedIPAddressParams are the bound parameters for Remove-CsTenantTrustedIPAddress.
@@ -11440,7 +11440,7 @@ func (p SetCsVideoInteropServiceProviderParams) params() map[string]any {
 
 // SetCsVideoInteropServiceProvider runs Set-CsVideoInteropServiceProvider.
 func (s *Service) SetCsVideoInteropServiceProvider(ctx context.Context, p SetCsVideoInteropServiceProviderParams) (*teamsapi.Result, error) {
-	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsVideoInteropServiceProvider", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "VideoInteropServiceProvider"}, p.params())
+	return s.C.Invoke(ctx, teamsapi.Op{CmdletName: "Set-CsVideoInteropServiceProvider", Transport: teamsapi.ConfigAPI, Kind: teamsapi.PolicySet, PolicyName: "VideoInteropServiceProvider", IdentityInBody: true}, p.params())
 }
 
 // RemoveCsVideoInteropServiceProviderParams are the bound parameters for Remove-CsVideoInteropServiceProvider.

@@ -32,7 +32,7 @@ const (
 	PolicyList   OpKind = iota // GET  /Skype.Policy/configurations/{PolicyName}          → all instances
 	PolicyGet                  // GET  …/{PolicyName}, filtered to Identity (module-style)
 	PolicyNew                  // POST …/{PolicyName}                                      body = params
-	PolicySet                  // PUT  …/{PolicyName}/configuration/{Identity}             body = params (no Identity)
+	PolicySet                  // PUT  …/{PolicyName}/configuration/{Identity}             body = params (Identity only with Op.IdentityInBody)
 	PolicyRemove               // DELETE …/{PolicyName}/configuration/{Identity}
 	AutoRest                   // typed AutoRest op: Op.Method + Op.Path (with {identity} substituted)
 	PolicyGrant                // Grant-Cs*Policy: assign PolicyName to a target (Global/Group/Identity)
@@ -49,6 +49,12 @@ type Op struct {
 	PolicyName string // policy kinds: the {PolicyName} path segment
 	Path       string // AutoRest kind: the path template (may contain {identity})
 	Method     string // AutoRest kind: HTTP method; otherwise set by resolve()
+	// IdentityInBody (PolicySet only) keeps Identity in the PUT body as well as in
+	// the path. The module's Set-CsConfigurationModern wrapper sends it that way,
+	// and the service rejects a Set of those config types without it ("'identity'
+	// is a required property"). The generator sets it from spec.SetIdentityInBody;
+	// Policy Administration (MPA) Sets leave it false.
+	IdentityInBody bool
 }
 
 // Result carries the returned objects plus any surfaced warnings.
@@ -117,7 +123,7 @@ func (c *Client) resolve(op Op, params map[string]any) (method, path string, bod
 		}
 		payload := map[string]any{}
 		for k, v := range params {
-			if k == "Identity" {
+			if k == "Identity" && !op.IdentityInBody {
 				continue
 			}
 			payload[k] = v
